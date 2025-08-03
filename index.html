@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Birthday Surprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Handlee&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="happy-birthday-screen" class="center-screen">
+  <h1 id="birthday-text">Happy Birthday!</h1>
+  <canvas id="confetti-canvas"></canvas>
+</div>
+
+<div id="envelope-screen" class="hidden">
+  <div class="scene">
+    <div class="envelope" id="envelope">
+      <div class="front"></div>
+      <div class="letter" id="letter">
+        <p id="letter-text"></p>
+      </div>
+      <div id="gallery-container" class="hidden">
+        <div id="photo-gallery">
+          <!-- Photos inserted by JS -->
+        </div>
+      </div>
+      <div class="back-message" id="backMessage">
+        <p>I love you <span class="heart" id="heart">❤️</span></p>
+      </div>
+    </div>
+  </div>
+  <p id="heart-tap-prompt" class="hidden">Tap the heart to hear a special message 💖</p>
+  <audio id="voice-message" src="voice.mp3"></audio>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

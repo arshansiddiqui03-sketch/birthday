@@ -1,0 +1,188 @@
+body, html {
+  margin: 0; padding: 0; height: 100%; background: #fff0f5;
+  font-family: 'Handlee', cursive;
+  overflow-x: hidden;
+}
+
+.center-screen {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  display: flex; 
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: #fff0f5;
+}
+
+.hidden {
+  display: none;
+}
+
+#birthday-text {
+  font-size: 4rem;
+  color: #e75480;
+  text-shadow: 0 0 10px #ff66aa;
+  animation: appearFromAir 1.5s ease forwards;
+}
+
+@keyframes appearFromAir {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Confetti Canvas */
+#confetti-canvas {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Envelope scene */
+.scene {
+  perspective: 1000px;
+  width: 300px;
+  height: 200px;
+  margin: 40px auto;
+}
+
+.envelope {
+  width: 300px;
+  height: 200px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s ease;
+  cursor: pointer;
+}
+
+.front {
+  background: #ffb6c1;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  backface-visibility: hidden;
+  border: 2px solid #e75480;
+  border-radius: 8px;
+}
+
+.letter {
+  background: #fffaf0;
+  width: 280px;
+  height: 160px;
+  padding: 20px;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 1s ease;
+  z-index: 2;
+  font-size: 16px;
+  color: #333;
+  white-space: pre-wrap;
+}
+
+.letter.typed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Photo gallery */
+#gallery-container {
+  position: absolute;
+  bottom: -170px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 160px;
+  overflow: hidden;
+}
+
+#photo-gallery {
+  display: flex;
+  transition: transform 0.5s ease;
+  cursor: grab;
+}
+
+#photo-gallery img {
+  width: 140px;
+  margin-right: 10px;
+  border: 6px solid white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  border-radius: 5px;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+/* Back message */
+.back-message {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #fff0f5;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  color: red;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  font-family: 'Handlee', cursive;
+  user-select: none;
+}
+
+.envelope.flipped {
+  transform: rotateY(180deg);
+}
+
+.envelope.flipped .back-message {
+  opacity: 1;
+}
+
+.heart {
+  font-size: 32px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+#heart-tap-prompt {
+  color: #e75480;
+  font-size: 18px;
+  text-align: center;
+  margin-top: 10px;
+  user-select: none;
+}
+
+/* Magic disappear animation */
+@keyframes magicFade {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+    filter: blur(4px);
+  }
+}
+
+.letter.magic-disappear {
+  animation: magicFade 1s forwards;
+}
